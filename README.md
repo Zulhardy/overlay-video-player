@@ -1,8 +1,12 @@
+# IMPORTANT!
+
+**New here? Read the [User guide](docs/USER-GUIDE.md).** It covers playing a video, the panel's buttons, the hotkeys, and how to move the window: the top-left Move overlay button is one click to pick the panel up and one click to put it down, not click, hold and drag.
+
+Set your game to borderless or windowed fullscreen in its display settings. In true exclusive fullscreen the overlay cannot show on top.
+
 # Overlay Video Player
 
 An always-on-top video overlay for Windows. It plays YouTube videos, videos on web pages and video files in a small window on top of your game.
-
-**New here? Read the [User guide](docs/USER-GUIDE.md).** It covers playing a video, the panel's buttons, the hotkeys, and how to move the window: the top-left Move overlay button is one click to pick the panel up and one click to put it down, not click, hold and drag.
 
 ## What it does not do
 
@@ -12,6 +16,7 @@ The overlay plays video exactly as the website serves it. It does not block, mut
 
 Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org). See the [code signing policy](docs/CODE_SIGNING_POLICY.md) for who approves releases and what the app does with your data.
 
+## FOR DEVELOPERS
 ## Run from source
 
 Requires Windows and Node.js 22.12 or newer. Quit any other running copy of the overlay first (`Ctrl+Alt+Q`).
