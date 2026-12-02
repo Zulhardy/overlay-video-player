@@ -4,12 +4,15 @@ const fmt = t => { if (!isFinite(t) || t < 0) t = 0; t = Math.floor(t); const h 
   return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); };
 let seeking = false, lastState = null;
 
+// The video title lives in the title bar (it used to be in the bottom bar); empty falls back to the app name.
+function setTitle(t) { $('tbTitle').textContent = t || 'Video Overlay'; }
+
 function render(st) {
   if (!st) return;
   if ('canGoBack' in st) $('navBack').disabled = !st.canGoBack;
   if ('playlist' in st) document.body.classList.toggle('playlist', !!st.playlist);
   if (st.cc) { $('cc').classList.toggle('on', !!st.cc.on); $('cc').classList.toggle('na', !st.cc.available); }
-  if (!st.hasVideo) { $('title').textContent = st.title || ''; return; }
+  if (!st.hasVideo) { setTitle(st.title); return; }
   lastState = st;
   $('play').textContent = $('pillPlayIcon').textContent = st.paused ? '▶' : '⏸';
   $('mute').textContent = st.muted || st.volume === 0 ? '🔇' : '🔊';
@@ -17,7 +20,7 @@ function render(st) {
   if (!seeking) $('seek').value = st.duration ? Math.round(st.currentTime / st.duration * 1000) : 0;
   $('seek').disabled = !st.duration;
   $('time').textContent = st.live ? 'LIVE' : `${fmt(st.currentTime)} / ${fmt(st.duration)}`;
-  $('title').textContent = (st.title || '').replace(/^\(\d+\)\s*/, '').replace(/ - YouTube$/, '');
+  setTitle((st.title || '').replace(/^\(\d+\)\s*/, '').replace(/ - YouTube$/, ''));
 }
 
 $('play').onclick = () => cmd('toggle');
@@ -64,7 +67,6 @@ function pillButton(el, onTap) {
 }
 pillButton($('pillPlay'), () => cmd('toggle'));
 pillButton($('pillUnhide'), () => window.ovl.cmd('show'));
-// Top-right corner buttons (relocated Close App + Browser-view) reuse this same press-and-hold helper.
 async function endPillDrag(cancel) {
   if (!pillDragActive) return;
   const { onTap } = pillDragActive;
@@ -73,37 +75,25 @@ async function endPillDrag(cancel) {
   const result = await window.ovl.cmd('pillDrag', { phase: 'end' });
   if (result && result.tap) onTap();
 }
-// Move-overlay (top-left) is click-to-arm / click-to-release instead of press-and-hold: a first click on the
-// button starts the window following the cursor (still driven by the same main-process pillDrag() used
-// above — no new drag implementation), and any click after that drops it. Press-and-hold used to get the
-// cursor stuck on this button once the overlay snapped to a display edge: this window never takes real OS
-// mouse capture (see the comment above pillButton), so once the cursor left it mid-press, the eventual
-// mouse-up was never delivered here to end the drag. Click-to-release doesn't have that problem — it's a
-// brand new, independent click, not the tail end of the same press, so it works normally as long as it
-// lands anywhere on this window, not specifically back on this one button.
-let moveArmed = false;
-function setMoveArmed(v) { moveArmed = v; $('moveOverlay').classList.toggle('on', v); }
-document.addEventListener('click', e => {
-  if (!moveArmed) {
-    if (e.target.closest && e.target.closest('#moveOverlay')) {
-      setMoveArmed(true);
-      window.ovl.cmd('pillDrag', { phase: 'start' });
-    }
-    return;
-  }
-  setMoveArmed(false);
-  window.ovl.cmd('pillDrag', { phase: 'end' });
+// Title bar: press and hold on its empty area / title text, drag to move the overlay, release to let go. It uses
+// the same main-process pillDrag() as the pill buttons (the window is non-focusable, so a native drag region
+// would not work). A drag that reaches a screen edge, where the window stops following the cursor, is ended by the
+// pillDragEnded fallback below: once the window is clamped at an edge and the cursor leaves it, main.js ends the drag.
+$('titlebar').addEventListener('pointerdown', e => {
+  if (e.button !== 0 || pillDragActive || e.target.closest('button')) return;
+  e.preventDefault();
+  pillDragActive = { onTap: () => {} };
+  window.ovl.cmd('pillDrag', { phase: 'start' });
 });
 // Belt-and-suspenders: main.js also force-ends a drag on its own (see pillDrag() in main.js) if the window
 // ever gets clamped against a display edge and the cursor carries on past it — covers both the press-and-hold
-// buttons above and this one, in case a click-to-release click doesn't land on the window at all (e.g. the
-// cursor ends up past the edge of this one too, on a very small window).
-window.ovl.on('pillDragEnded', () => { pillDragActive = null; setMoveArmed(false); });
+// buttons and the title bar drag, which can't rely on the release landing on this window once it is clamped.
+window.ovl.on('pillDragEnded', () => { pillDragActive = null; });
 // Listened for on the document, not just the two buttons: since the window tracks the cursor during a drag,
 // the release can land anywhere within it, not necessarily back on the exact button that was first pressed.
 document.addEventListener('pointerup', () => endPillDrag(false), true);
 document.addEventListener('pointercancel', () => endPillDrag(true), true);
-window.addEventListener('blur', () => { endPillDrag(true); if (moveArmed) { setMoveArmed(false); window.ovl.cmd('pillDrag', { phase: 'cancel' }); } });
+window.addEventListener('blur', () => endPillDrag(true));
 // quit needs two clicks, so a stray click can't close the program mid-game
 let quitTimer = null;
 $('quit').onclick = () => {
@@ -173,6 +163,7 @@ window.ovl.on('status', s => { $('status').textContent = s; setTimeout(() => { $
 window.ovl.on('ui', u => {
   document.body.classList.toggle('edit', u.editMode);
   document.body.classList.toggle('pillmode', !!u.pillMode);
+  document.body.classList.toggle('browse', !u.focusMode); // Browser view (focus mode OFF): page moves below the title bar (see panel.html)
   $('browserView').classList.toggle('on', !!u.focusMode); // highlights the button while focus mode is on
   if (typeof u.opacity === 'number' && document.activeElement !== $('op')) { $('op').value = Math.round(u.opacity * 100); $('opv').textContent = Math.round(u.opacity * 100) + '%'; }
   document.body.classList.toggle('nourl', !u.url);

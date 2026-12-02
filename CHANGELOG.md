@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented in this file.
 
+## [2.1.0] - 2026-12-02
+
+### Changed
+
+- The Move overlay button (four arrows) is replaced by a title bar along the top of the panel. Press, hold and drag it to move the panel, and release to let go.
+- Back, the video title, Browser view and Quit now sit on the title bar.
+- In Browser view (Ctrl+Alt+F) the page starts below the title bar so nothing is hidden behind it.
+
 ## [2.0.1] - 2026-12-02
 
 ### Changed

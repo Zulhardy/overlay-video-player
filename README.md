@@ -1,6 +1,6 @@
 # IMPORTANT!
 
-**New here? Read the [User guide](docs/USER-GUIDE.md).** It covers playing a video, the panel's buttons, the hotkeys, and how to move the window: the top-left Move overlay button is one click to pick the panel up and one click to put it down, not click, hold and drag.
+**New here? Read the [User guide](docs/USER-GUIDE.md).** It covers playing a video, the panel's buttons, the hotkeys, and how to move the window: drag the title bar along the top of the panel to move it (press, hold, drag, release).
 
 Set your game to borderless or windowed fullscreen in its display settings. In true exclusive fullscreen the overlay cannot show on top.
 

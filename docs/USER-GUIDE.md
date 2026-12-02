@@ -14,7 +14,7 @@ Overlay Video Player plays video in a small window that stays on top of your gam
 - **A build folder:** run `ovp.exe` (the README shows how to build one). Settings and logs are kept next to the program, or in `%APPDATA%\Video Player Overlay` if that folder cannot be written to.
 - The program is not signed, so Windows SmartScreen or antivirus software may warn before it runs.
 
-The program keeps running in the system tray (near the clock). Right-click its icon for the menu. To quit, press **Ctrl+Alt+Q**, use the tray menu, or click the **✕** at the panel's top-right corner twice.
+The program keeps running in the system tray (near the clock). Right-click its icon for the menu. To quit, press **Ctrl+Alt+Q**, use the tray menu, or click the **✕** on the panel's title bar twice.
 
 ## Play something
 
@@ -26,17 +26,16 @@ You can start a video in three ways:
 
 ## The panel
 
-Move the mouse over the panel and its controls appear.
+Move the mouse over the panel and its controls appear, including the title bar along the top.
 
 | Where | Control | What it does |
 |---|---|---|
-| Top-left | **Move overlay** (four arrows) | Moves the panel. See the special note below. |
-| Top-left | **Back** (arrow) | Goes to the previous page, like a browser's Back. Greyed out when there is nowhere to go back to. |
-| Top-right | **Browser view** | Fills the panel with the whole page so you can browse or search. Press again to go back to video only. |
-| Top-right | **✕** | Quits the program. Click twice. |
-| Top bar | Opacity slider | Makes the panel see-through so you can watch your game through it. |
-| Top bar | **★** Favourites | Pin this video or playlist, or play a pinned one. |
-| Top bar | **⟳**, **folder**, **eye** | Reload the page, load another video, hide the overlay. |
+| Title bar, left | **Back** (arrow) | Goes to the previous page, like a browser's Back. Greyed out when there is nowhere to go back to. |
+| Title bar, right | **Browser view** | Fills the panel with the whole page so you can browse or search. Press again to go back to video only. |
+| Title bar, right | **✕** | Quits the program. Click twice. |
+| Bottom bar, top row | Opacity slider | Makes the panel see-through so you can watch your game through it. |
+| Bottom bar, top row | **★** Favourites | Pin this video or playlist, or play a pinned one. |
+| Bottom bar, top row | **⟳**, **folder**, **eye** | Reload the page, load another video, hide the overlay. |
 | Bottom bar | **⏮ ⏪ ▶ ⏩ ⏭** | Previous video in a playlist, back 10 s, play or pause, forward 10 s, next video in a playlist. |
 | Bottom bar | Seek bar, time | Jump to a point in the video. |
 | Bottom bar | **🔊** and volume | Mute and volume. |
@@ -45,20 +44,16 @@ Move the mouse over the panel and its controls appear.
 
 ## Special note: moving the window
 
-**The Move overlay button works with one click to pick the panel up and one click to put it down. It is not click, hold and drag.**
-
-1. Click the **Move overlay** button (the four arrows at the top-left of the panel) **once**, and let go of the mouse button. The button turns gold, and the panel now follows your mouse.
-2. Move the mouse to where you want the panel. You do not hold any button.
-3. **Click once more, anywhere**, to put the panel down.
+**Drag the title bar.** The title bar runs along the top of the panel and shows the video title. Press and hold the left mouse button on it, drag the panel where you want it, and release to let go.
 
 Good to know:
 
-- Do not press and hold while you move. A single click starts the move and a single click ends it.
-- The panel stays inside the screen. If you push the mouse past the edge of the screen, the panel stops at the edge and the move ends by itself.
-- If the panel loses focus while you are moving it (for example you switch to another window), the move can be cancelled. The panel then stays where it was last.
-- This button is for quick repositioning. To set the panel's position **and size** and have them saved, use **Edit layout** (below).
+- Drag the title text or the empty part of the bar. The Back, Browser view and ✕ buttons on the bar click normally.
+- The panel stays inside the screen. If you push the mouse past the edge of the screen, the panel stops at the edge and the move ends by itself, even if you are still holding the button.
+- If the panel loses focus while you are moving it (for example you switch to another window), the move is cancelled. The panel then stays where it was last.
+- The title bar is for quick repositioning. To set the panel's position **and size** and have them saved, use **Edit layout** (below).
 
-Two other things move differently, so they are not confused with the button above:
+Two other things move differently from the title bar:
 
 - **Edit layout** (Ctrl+Alt+E) is an ordinary drag: press, hold and drag the panel, or drag an edge to resize it.
 - The small **hidden pill** (when the overlay is hidden) moves with press, hold and drag. A plain click on it shows the overlay or plays and pauses.

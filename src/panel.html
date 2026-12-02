@@ -21,7 +21,7 @@
   #vol { width: 60px; }
   #cc.on { background: #51442b; border-color: #e8c37a; color: #fff; }
   #cc.na { color: #666; border-color: #2a2a2a; }
-  #favmenu { display: none; position: absolute; right: 8px; top: 8px; width: 270px; max-height: calc(100% - 90px); overflow-y: auto;
+  #favmenu { display: none; position: absolute; right: 8px; top: 38px; width: 270px; max-height: calc(100% - 128px); overflow-y: auto;
             background: rgba(20,20,24,.96); border: 1px solid #444; border-radius: 6px; padding: 4px 0; z-index: 10; }
   #favmenu.open { display: block; }
   #favmenu .h { color: #e8c37a; font-size: 11px; padding: 6px 10px 3px; text-transform: uppercase; letter-spacing: .04em; }
@@ -43,22 +43,20 @@
   #ccmenu .note { color: #999; padding: 6px 10px; font-size: 11px; white-space: normal; }
   #quit:hover { background: #601d15; border-color: #c0392b; }
   #quit.confirm { background: #c0392b; border-color: #e74c3c; color: #fff; min-width: 46px; }
-  /* Top-right: relocated Close App button + new Browser-view button (reuses the Ctrl+Alt+F focus-mode
-     toggle). Top-left: Move-overlay button, flush in the corner like #corner-top on the opposite side;
-     #badge is shifted right out of its way below instead (same approach as #status being narrowed for
-     #corner-top). Both corners follow the existing #bar visibility rule (shown on hover / when there's
-     no url yet). */
-  #corner-top { position: absolute; top: 4px; right: 4px; display: flex; gap: 4px; z-index: 11; opacity: 0; transition: opacity .15s; pointer-events: none; }
-  body.hover #corner-top, body.nourl #corner-top { opacity: 1; pointer-events: auto; }
-  #corner-top-left { position: absolute; top: 4px; left: 4px; display: flex; gap: 4px; z-index: 11; opacity: 0; transition: opacity .15s; pointer-events: none; }
-  body.hover #corner-top-left, body.nourl #corner-top-left { opacity: 1; pointer-events: auto; }
+  /* Title bar: one full-width strip along the top. Back on the left, the video title in the middle (also the drag handle that moves the overlay,
+     see panel.js), Browser view and Quit on the right. Follows the same visibility rule as #bar (shown on
+     hover / when there's no url yet). Dragging is
+     handled in JS (main.js pillDrag), not as a native drag region, because this window is non-focusable. */
+  #titlebar { position: absolute; top: 0; left: 0; right: 0; height: 32px; box-sizing: border-box; padding: 0 4px; display: flex; align-items: center; gap: 4px;
+              background: rgba(24,24,28,.94); border-bottom: 1px solid #3a3a3a; z-index: 11; opacity: 0; transition: opacity .15s; pointer-events: none; }
+  body.hover #titlebar, body.nourl #titlebar { opacity: 1; pointer-events: auto; }
+  /* Browser view (Ctrl+Alt+F): the page sits below the title bar instead of under it, and the bar stays visible so no gap shows. */
+  body.browse #titlebar { opacity: 1; pointer-events: auto; }
+  body.browse webview { top: 32px; height: calc(100% - 32px); }
+  #tbTitle { flex: 1; min-width: 0; height: 100%; line-height: 31px; padding: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #ccc; cursor: move; }
   #browserView.on { background: #51442b; border-color: #e8c37a; color: #fff; }
-  /* .on = currently armed (first click landed, following the cursor, waiting for the next click to drop it) —
-     see panel.js. Same highlight style as the other toggle buttons above. */
-  #moveOverlay { cursor: move; -webkit-user-drag: none; }
   /* Back: greyed out when there is no earlier page (state.canGoBack, see panel.js) */
   #navBack:disabled, #navBack:disabled:hover { color: #666; border-color: #2a2a2a; background: #000; cursor: default; }
-  #moveOverlay.on { background: #51442b; border-color: #e8c37a; color: #fff; }
   #opwrap { display: flex; align-items: center; gap: 3px; color: #ccc; font-size: 11px; flex: none; }
   #op { width: 70px; }
   #opwrap span:first-child { font-size: 15px; color: #e8c37a; }
@@ -68,10 +66,10 @@
   #time { font-variant-numeric: tabular-nums; min-width: 78px; text-align: center; color: #ccc; }
   .spacer { flex: 1; }
   #title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #ccc; flex: 1; }
-  #badge { position: absolute; top: 4px; left: 72px; padding: 1px 6px; border-radius: 3px; background: rgba(0,0,0,.6); color: #888; font-size: 11px; opacity: 0; transition: opacity .2s; }
+  #badge { position: absolute; top: 38px; left: 8px; padding: 1px 6px; border-radius: 3px; background: rgba(0,0,0,.6); color: #888; font-size: 11px; opacity: 0; transition: opacity .2s; }
   body.hover #badge, body.flash #badge { opacity: 1; }
   body.active #badge { color: #e8c37a; }
-  #status { position: absolute; top: 4px; right: 72px; left: 94px; text-align: right; color: #f88; font-size: 11px; text-shadow: 0 0 3px #000; }
+  #status { position: absolute; top: 38px; right: 8px; left: 8px; text-align: right; color: #f88; font-size: 11px; text-shadow: 0 0 3px #000; }
   #edit { display: none; position: absolute; inset: 0; border: 2px dashed #e8c37a; background: rgba(232,195,122,.12); -webkit-app-region: drag;
           align-items: center; justify-content: center; text-align: center; font-size: 13px; color: #fff; text-shadow: 0 0 4px #000; }
   #edit .inner { -webkit-app-region: drag; padding: 8px; }
@@ -84,7 +82,7 @@
   body.pillmode #pill { display: flex; }
   body.pillmode #wv, body.pillmode #bar, body.pillmode #empty, body.pillmode #badge,
   body.pillmode #status, body.pillmode #edit, body.pillmode #ccmenu, body.pillmode #favmenu,
-  body.pillmode #corner-top, body.pillmode #corner-top-left { display: none !important; }
+  body.pillmode #titlebar { display: none !important; }
   /* The 4px padding above stays part of #pill's drag region — that's the handle for dragging the pill around. */
   /* -webkit-user-drag:none (and the same on the icons inside) is essential, not cosmetic: the buttons hold raw
      <svg> icons, which Chromium treats as natively drag-and-droppable by default like any image. Without this,
@@ -104,7 +102,9 @@
   <div id="empty"><b>Video Overlay</b><span>Click <b>▶ Send to Overlay</b> in your browser, press <b>Ctrl+Alt+V</b> to play a copied link,<br>or <b>Ctrl+Alt+L</b> to load a link or file.</span><button id="emptyLoad">Load video…</button></div>
   <div id="badge"></div>
   <div id="status"></div>
-  <div id="corner-top">
+  <div id="titlebar">
+    <button id="navBack" title="Back — go to the previous page" aria-label="Back" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+    <span id="tbTitle">Video Overlay</span>
     <button id="browserView" title="Browser / search view — fills the panel to browse or search (Ctrl+Alt+F)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg></button>
     <button id="quit" title="Quit the program (click twice)">✕</button>
   </div>
@@ -135,10 +135,6 @@
   <div id="ccmenu"></div>
   <div id="favmenu"></div>
   <div id="edit"><div class="inner">✥ Drag to move · drag edges to resize<br>Press <b>Ctrl+Alt+E</b> again to save</div></div>
-  <div id="corner-top-left">
-    <button id="moveOverlay" title="Move overlay — click once to start moving it with the cursor, click again to drop it" aria-label="Move overlay"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="15 19 12 22 9 19"/><polyline points="19 9 22 12 19 15"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/></svg></button>
-    <button id="navBack" title="Back — go to the previous page" aria-label="Back" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
-  </div>
   <div id="pill">
     <button id="pillUnhide" title="Show overlay" aria-label="Show overlay"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
     <div id="pilldiv"></div>
