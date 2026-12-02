@@ -1,10 +1,12 @@
 # Code signing policy
 
-Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+**Status: planned, not yet in place.** The installers published so far are not code-signed, so Windows SmartScreen or antivirus software may warn before they run.
 
-This applies to the Windows build published in the
+The plan is free code signing from [SignPath.io](https://signpath.io), with a certificate from [SignPath Foundation](https://signpath.org). This page describes the policy that will apply once signing is set up.
+
+It will apply to the Windows installer published in the
 [GitHub releases](https://github.com/Zulhardy/overlay-video-player/releases) of this project.
-Only builds made from the source code in this repository are signed.
+Only builds made from the source code in this repository will be signed.
 
 ## Team roles
 
@@ -25,5 +27,5 @@ Everyone with access to the repository or to SignPath uses multi-factor authenti
 
 ## Reporting a problem
 
-If you think a signed build is unwanted or harmful, open an issue at
+If you think a published build is unwanted or harmful, open an issue at
 <https://github.com/Zulhardy/overlay-video-player/issues>.
