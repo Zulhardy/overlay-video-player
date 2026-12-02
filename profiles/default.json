@@ -1,0 +1,10 @@
+{
+  "name": "Default",
+  "note": "Default panel position and size, as fractions of the screen (0-1). Used on first run and after 'Reset position'. Drag the panel (Ctrl+Alt+E) to put it anywhere; that position is saved in config.json.",
+  "panel": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 0.258,
+    "h": 0.31
+  }
+}

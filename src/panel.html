@@ -1,0 +1,149 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; font: 12px/1.2 "Segoe UI", system-ui, sans-serif; color: #eee; user-select: none; }
+  webview { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #aaa; text-align: center; padding: 10px; }
+  #empty b { color: #e8c37a; font-size: 14px; }
+  #empty button { pointer-events: auto; }
+  #bar { position: absolute; left: 0; right: 0; bottom: 0; padding: 6px 8px 7px; background: linear-gradient(transparent, rgba(0,0,0,.85) 35%);
+         display: flex; flex-direction: column; gap: 5px; opacity: 0; transition: opacity .15s; pointer-events: none; }
+  body.hover #bar, body.nourl #bar { opacity: 1; pointer-events: auto; }
+  .row { display: flex; align-items: center; gap: 4px; }
+  button { background: #000; color: #eee; border: 1px solid #3a3a3a; border-radius: 4px; height: 24px; min-width: 26px;
+           padding: 0 6px; font: inherit; cursor: pointer; }
+  button:hover { background: #51442b; border-color: #e8c37a; }
+  input[type=range] { accent-color: #c0392b; cursor: pointer; }
+  #seek { flex: 1; min-width: 40px; }
+  #vol { width: 60px; }
+  #cc.on { background: #51442b; border-color: #e8c37a; color: #fff; }
+  #cc.na { color: #666; border-color: #2a2a2a; }
+  #favmenu { display: none; position: absolute; right: 8px; top: 8px; width: 270px; max-height: calc(100% - 90px); overflow-y: auto;
+            background: rgba(20,20,24,.96); border: 1px solid #444; border-radius: 6px; padding: 4px 0; z-index: 10; }
+  #favmenu.open { display: block; }
+  #favmenu .h { color: #e8c37a; font-size: 11px; padding: 6px 10px 3px; text-transform: uppercase; letter-spacing: .04em; }
+  #favmenu .i { padding: 5px 30px 5px 10px; cursor: pointer; position: relative; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #favmenu .i:hover { background: rgba(232,195,122,.25); }
+  #favmenu .i .k { color: #999; font-size: 10px; margin-right: 6px; }
+  #favmenu .i .x { position: absolute; right: 6px; top: 3px; padding: 0 5px; color: #999; border-radius: 3px; }
+  #favmenu .i .x:hover { color: #fff; background: #8e2a1f; }
+  #favmenu .pin { color: #e8c37a; }
+  #favmenu .note { color: #999; padding: 6px 10px; font-size: 11px; }
+  #fav.on { color: #e8c37a; border-color: #e8c37a; }
+  #ccmenu { display: none; position: absolute; right: 8px; bottom: 70px; width: 230px; max-height: calc(100% - 90px); overflow-y: auto;
+            background: rgba(20,20,24,.96); border: 1px solid #444; border-radius: 6px; padding: 4px 0; z-index: 10; }
+  #ccmenu.open { display: block; }
+  #ccmenu .h { color: #e8c37a; font-size: 11px; padding: 6px 10px 3px; text-transform: uppercase; letter-spacing: .04em; }
+  #ccmenu .i { padding: 5px 10px 5px 24px; cursor: pointer; position: relative; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #ccmenu .i:hover { background: rgba(232,195,122,.25); }
+  #ccmenu .i.sel::before { content: '✓'; position: absolute; left: 8px; color: #e8c37a; }
+  #ccmenu .note { color: #999; padding: 6px 10px; font-size: 11px; white-space: normal; }
+  #quit:hover { background: #601d15; border-color: #c0392b; }
+  #quit.confirm { background: #c0392b; border-color: #e74c3c; color: #fff; min-width: 46px; }
+  /* Top-right: relocated Close App button + new Browser-view button (reuses the Ctrl+Alt+F focus-mode
+     toggle). Top-left: Move-overlay button, flush in the corner like #corner-top on the opposite side;
+     #badge is shifted right out of its way below instead (same approach as #status being narrowed for
+     #corner-top). Both corners follow the existing #bar visibility rule (shown on hover / when there's
+     no url yet). */
+  #corner-top { position: absolute; top: 4px; right: 4px; display: flex; gap: 4px; z-index: 11; opacity: 0; transition: opacity .15s; pointer-events: none; }
+  body.hover #corner-top, body.nourl #corner-top { opacity: 1; pointer-events: auto; }
+  #corner-top-left { position: absolute; top: 4px; left: 4px; display: flex; gap: 4px; z-index: 11; opacity: 0; transition: opacity .15s; pointer-events: none; }
+  body.hover #corner-top-left, body.nourl #corner-top-left { opacity: 1; pointer-events: auto; }
+  #browserView.on { background: #51442b; border-color: #e8c37a; color: #fff; }
+  /* .on = currently armed (first click landed, following the cursor, waiting for the next click to drop it) —
+     see panel.js. Same highlight style as the other toggle buttons above. */
+  #moveOverlay { cursor: move; -webkit-user-drag: none; }
+  /* Back: greyed out when there is no earlier page (state.canGoBack, see panel.js) */
+  #navBack:disabled, #navBack:disabled:hover { color: #666; border-color: #2a2a2a; background: #000; cursor: default; }
+  #moveOverlay.on { background: #51442b; border-color: #e8c37a; color: #fff; }
+  #opwrap { display: flex; align-items: center; gap: 3px; color: #ccc; font-size: 11px; flex: none; }
+  #op { width: 70px; }
+  #opwrap span:first-child { font-size: 15px; color: #e8c37a; }
+  #opv { width: 30px; text-align: right; font-variant-numeric: tabular-nums; }
+  .pl { display: none; }
+  body.playlist .pl { display: inline-block; }
+  #time { font-variant-numeric: tabular-nums; min-width: 78px; text-align: center; color: #ccc; }
+  .spacer { flex: 1; }
+  #title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #ccc; flex: 1; }
+  #badge { position: absolute; top: 4px; left: 72px; padding: 1px 6px; border-radius: 3px; background: rgba(0,0,0,.6); color: #888; font-size: 11px; opacity: 0; transition: opacity .2s; }
+  body.hover #badge, body.flash #badge { opacity: 1; }
+  body.active #badge { color: #e8c37a; }
+  #status { position: absolute; top: 4px; right: 72px; left: 94px; text-align: right; color: #f88; font-size: 11px; text-shadow: 0 0 3px #000; }
+  #edit { display: none; position: absolute; inset: 0; border: 2px dashed #e8c37a; background: rgba(232,195,122,.12); -webkit-app-region: drag;
+          align-items: center; justify-content: center; text-align: center; font-size: 13px; color: #fff; text-shadow: 0 0 4px #000; }
+  #edit .inner { -webkit-app-region: drag; padding: 8px; }
+  body.edit #edit { display: flex; }
+  body.edit { box-shadow: inset 0 0 0 6px transparent; }
+  /* Hidden state: the window itself shrinks to just this pill (see main.js), so nothing else needs hiding by
+     size — only by display, so none of it intercepts clicks meant for the game. */
+  #pill { display: none; position: absolute; inset: 0; align-items: center; -webkit-app-region: drag; padding: 4px;
+          background: #000; border: 1px solid #3a3a3a; box-sizing: border-box; }
+  body.pillmode #pill { display: flex; }
+  body.pillmode #wv, body.pillmode #bar, body.pillmode #empty, body.pillmode #badge,
+  body.pillmode #status, body.pillmode #edit, body.pillmode #ccmenu, body.pillmode #favmenu,
+  body.pillmode #corner-top, body.pillmode #corner-top-left { display: none !important; }
+  /* The 4px padding above stays part of #pill's drag region — that's the handle for dragging the pill around. */
+  /* -webkit-user-drag:none (and the same on the icons inside) is essential, not cosmetic: the buttons hold raw
+     <svg> icons, which Chromium treats as natively drag-and-droppable by default like any image. Without this,
+     a press-and-hold on the icon starts the browser's own native HTML5 drag gesture at the same time as our
+     manual pointer-based drag tracking (see panel.js) — the two fight each other and can leave the frameless,
+     always-on-top pill window in a corrupted size/position. Plain background/border drags were never affected
+     since a div has nothing natively draggable about it. */
+  #pill button { all: unset; -webkit-app-region: no-drag; -webkit-user-drag: none; cursor: pointer; width: 32px; height: 32px; flex: none;
+                 display: flex; align-items: center; justify-content: center; color: #eee; font-size: 15px; border-radius: 0; }
+  #pill button, #pill button * { -webkit-user-drag: none; }
+  #pill button:hover { background: #222; }
+  #pilldiv { width: 1px; height: 18px; background: rgba(255,255,255,.18); flex: none; }
+</style>
+</head>
+<body class="nourl">
+  <webview id="wv" src="about:blank" partition="persist:overlay" webpreferences="contextIsolation=yes, sandbox=yes" allowpopups="false"></webview>
+  <div id="empty"><b>Video Overlay</b><span>Click <b>▶ Send to Overlay</b> in your browser, press <b>Ctrl+Alt+V</b> to play a copied link,<br>or <b>Ctrl+Alt+L</b> to load a link or file.</span><button id="emptyLoad">Load video…</button></div>
+  <div id="badge"></div>
+  <div id="status"></div>
+  <div id="corner-top">
+    <button id="browserView" title="Browser / search view — fills the panel to browse or search (Ctrl+Alt+F)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg></button>
+    <button id="quit" title="Quit the program (click twice)">✕</button>
+  </div>
+  <div id="bar">
+    <div class="row">
+      <span id="title"></span>
+      <label id="opwrap" title="Opacity — lower it to see the game through the video (Ctrl+Alt+− / =)"><span>◐</span><input id="op" type="range" min="20" max="100" value="100"><span id="opv">100%</span></label>
+      <button id="fav" title="Favourites — pin this video or playlist, or play a pinned one">★</button>
+      <button id="reload" title="Reload">⟳</button>
+      <button id="load" title="Load another video (Ctrl+Alt+L)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2z"/></svg></button>
+      <button id="hide" title="Hide overlay — press Ctrl+Alt+O to show it again (the program keeps running)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><line x1="3" y1="3" x2="21" y2="21"/></svg></button>
+    </div>
+    <div class="row">
+      <button id="prev" class="pl" title="Previous video in playlist (Ctrl+Alt+PgUp)">⏮</button>
+      <button id="back" title="Back 10s (Ctrl+Alt+←)">⏪</button>
+      <button id="play" title="Play / pause (Ctrl+Alt+P)">▶</button>
+      <button id="fwd" title="Forward 10s (Ctrl+Alt+→)">⏩</button>
+      <button id="next" class="pl" title="Next video in playlist (Ctrl+Alt+PgDn)">⏭</button>
+      <input id="seek" type="range" min="0" max="1000" value="0" title="Seek">
+      <span id="time">0:00 / 0:00</span>
+      <button id="mute" title="Mute (Ctrl+Alt+N)">🔊</button>
+      <input id="vol" type="range" min="0" max="100" value="50" title="Volume (Ctrl+Alt+↑/↓)">
+      <button id="cc" title="Subtitles on/off (Ctrl+Alt+C)">CC</button>
+      <button id="ccset" title="Subtitle language / auto-translate">⚙</button>
+      <button id="options" title="Overlay settings — Send to Overlay, hotkeys"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></button>
+    </div>
+  </div>
+  <div id="ccmenu"></div>
+  <div id="favmenu"></div>
+  <div id="edit"><div class="inner">✥ Drag to move · drag edges to resize<br>Press <b>Ctrl+Alt+E</b> again to save</div></div>
+  <div id="corner-top-left">
+    <button id="moveOverlay" title="Move overlay — click once to start moving it with the cursor, click again to drop it" aria-label="Move overlay"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="15 19 12 22 9 19"/><polyline points="19 9 22 12 19 15"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/></svg></button>
+    <button id="navBack" title="Back — go to the previous page" aria-label="Back" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+  </div>
+  <div id="pill">
+    <button id="pillUnhide" title="Show overlay" aria-label="Show overlay"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    <div id="pilldiv"></div>
+    <button id="pillPlay" title="Play / pause (Ctrl+Alt+P)" aria-label="Play or pause"><span id="pillPlayIcon">⏸</span></button>
+  </div>
+<script src="panel.js"></script>
+</body>
+</html>

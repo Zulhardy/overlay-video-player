@@ -1,0 +1,28 @@
+{
+  "name": "game-video-overlay",
+  "version": "2.0.0",
+  "description": "Always-on-top video player overlay for games",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "package": "node scripts/package.js"
+  },
+  "author": "Zulhardy Rahim",
+  "license": "MIT",
+  "homepage": "https://github.com/Zulhardy/overlay-video-player#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zulhardy/overlay-video-player.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Zulhardy/overlay-video-player/issues"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.5.0"
+  },
+  "productName": "Video Player Overlay"
+}

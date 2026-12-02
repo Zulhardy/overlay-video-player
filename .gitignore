@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+out/
+
+# Data the app writes next to itself when run from source.
+# config.json holds the control key, watch history and favourites.
+config.json
+config.json.broken
+logs/
+*.log
+
+# Secrets
+.env
+.env.*
