@@ -8,6 +8,11 @@ All notable changes to this project are documented in this file.
 
 - The Play and Remove buttons in the Favourites list were unreadable in dark mode. They now match the other buttons.
 
+### Changed
+
+- The Load window button "Play & back to game" is now "Play Video".
+- Send to Overlay: the clipboard help now reads "Copy the link from your browser's address bar with Ctrl + C, then press Ctrl + Alt + V to send it to the overlay." It now sits above the Button key card.
+
 ## [2.1.0] - 2026-12-02
 
 ### Changed

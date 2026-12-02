@@ -20,7 +20,7 @@ The program keeps running in the system tray (near the clock). Right-click its i
 
 You can start a video in three ways:
 
-1. **Load window:** press **Ctrl+Alt+L** (or tray menu → Load video…), paste a link or choose a file, then press **Play & back to game**. Links can be web pages with a video, playlists and live streams, or a video file on your PC.
+1. **Load window:** press **Ctrl+Alt+L** (or tray menu → Load video…), paste a link or choose a file, then press **Play Video**. Links can be web pages with a video, playlists and live streams, or a video file on your PC.
 2. **Clipboard:** copy a link, then press **Ctrl+Alt+V** in your game. The overlay plays it.
 3. **Browser button:** see "Send to Overlay" below. One click in your browser moves the video you are watching, at the same moment, into the overlay.
 
@@ -86,9 +86,9 @@ This moves what you are watching in your browser into the overlay, at the same v
 2. Press **Set up browser button…**. A page opens in your browser. Drag the **▶ Send to Overlay** button onto your bookmarks bar (show it with Ctrl+Shift+B). If dragging does not work, use **Copy button code** and paste it as the address of a new bookmark.
 3. On a video page, click the **▶ Send to Overlay** bookmark. A small window says "Sent" and closes itself.
 
-The button carries a private key that lets it talk to the overlay on your PC. If you shared the button by mistake, press **New key for the browser button…** (on the same page or in the tray menu). The old button stops working, and you add the new one.
+No button? Copy the link from your browser's address bar with **Ctrl+C**, then press **Ctrl+Alt+V** to send it to the overlay.
 
-No button? Copy the link from the address bar (Ctrl+L, then Ctrl+C) and press **Ctrl+Alt+V** in your game.
+The button carries a private key that lets it talk to the overlay on your PC. If you shared the button by mistake, press **New key for the browser button…** (on the same page or in the tray menu). The old button stops working, and you add the new one.
 
 ## Favourites
 
