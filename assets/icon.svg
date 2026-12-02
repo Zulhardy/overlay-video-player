@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 16 16">
-  <title>Video Player Overlay</title>
+  <title>Overlay Video Player</title>
   <rect width="16" height="16" rx="4" fill="#2a2a31"/>
   <rect x="2.5" y="3" width="8.5" height="6.5" rx="1.5" fill="none" stroke="#8b8b96" stroke-width="1"/>
   <rect x="5.5" y="6.5" width="8" height="6.5" rx="1.5" fill="#e8c37a"/>

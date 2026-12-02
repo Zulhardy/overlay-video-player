@@ -7,7 +7,7 @@ const root = path.join(__dirname, '..');
 
 packager({
   dir: root,
-  name: 'Video Player Overlay',
+  name: 'Overlay Video Player',
   executableName: 'vpo', // the program file is vpo.exe; the name above is what Windows shows
   platform: 'win32',
   arch: 'x64',

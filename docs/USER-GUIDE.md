@@ -1,6 +1,6 @@
-# Video Player Overlay — User guide
+# Overlay Video Player — User guide
 
-Video Player Overlay plays video in a small window that stays on top of your game or other programs. It plays video exactly as the website serves it: it does not block, mute or skip ads, does not change a website's data or sign-in, and does not hide what it is from websites.
+Overlay Video Player plays video in a small window that stays on top of your game or other programs. It plays video exactly as the website serves it: it does not block, mute or skip ads, does not change a website's data or sign-in, and does not hide what it is from websites.
 
 ## Before you start
 

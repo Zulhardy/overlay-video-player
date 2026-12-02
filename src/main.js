@@ -1,4 +1,4 @@
-// Video Player Overlay — main process
+// Overlay Video Player — main process
 // Shows ONE always-on-top, draggable video panel over a game (borderless/windowed-fullscreen mode).
 // It is a separate, normal desktop program: it does NOT inject into, hook, read or modify the game or its files.
 
@@ -16,6 +16,8 @@ const RES = app.getAppPath(); // bundled profiles/assets
 let DATA = ROOT; // config + logs live next to the program (portable). Falls back to %APPDATA% if not writable.
 // A real write is the only reliable test: on Windows fs.accessSync only looks at the read-only flag, so a folder such as
 // Program Files (where an installed copy lives) would wrongly count as writable.
+// Keep the settings folder name from before the product was renamed, so existing installs still find their settings, favourites and cookies.
+try { app.setPath('userData', path.join(app.getPath('appData'), 'Video Player Overlay')); } catch {}
 try { const probe = path.join(ROOT, '.write-test'); fs.writeFileSync(probe, ''); fs.unlinkSync(probe); } catch { DATA = app.getPath('userData'); }
 const LOG_DIR = path.join(DATA, 'logs');
 fs.mkdirSync(LOG_DIR, { recursive: true });
@@ -678,7 +680,7 @@ function openLoader(section) {
   if (loaderWin && !loaderWin.isDestroyed()) { loaderWin.show(); loaderWin.focus(); loaderWin.webContents.send('refresh'); if (section) loaderWin.webContents.send('section', section); return; }
   loaderWin = new BrowserWindow({
     width: 860, height: 600, useContentSize: true, resizable: false, minimizable: false, maximizable: false, fullscreenable: false, alwaysOnTop: true,
-    title: 'Video Player Overlay', icon: path.join(RES, 'assets', 'icon.png'), autoHideMenuBar: true, backgroundColor: config.theme === 'light' ? '#f4f4f7' : '#1c1c20',
+    title: 'Overlay Video Player', icon: path.join(RES, 'assets', 'icon.png'), autoHideMenuBar: true, backgroundColor: config.theme === 'light' ? '#f4f4f7' : '#1c1c20',
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false }
   });
   loaderWin.setAlwaysOnTop(true, 'screen-saver');
@@ -854,7 +856,7 @@ function updateTray() {
 function createTray() {
   const icon = nativeImage.createFromPath(path.join(RES, 'assets', 'icon.png'));
   tray = new Tray(icon.isEmpty() ? nativeImage.createEmpty() : icon.resize({ width: 16, height: 16 }));
-  tray.setToolTip('Video Player Overlay');
+  tray.setToolTip('Overlay Video Player');
   tray.on('click', openLoader);
   updateTray();
 }
