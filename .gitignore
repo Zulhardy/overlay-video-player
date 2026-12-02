@@ -12,6 +12,9 @@ config.json.broken
 logs/
 *.log
 
+# Local-only development helpers, never published or packaged
+dev/
+
 # Secrets
 .env
 .env.*
