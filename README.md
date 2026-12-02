@@ -2,6 +2,8 @@
 
 **New here? Read the [User guide](docs/USER-GUIDE.md).** It covers playing a video, the panel's buttons, the hotkeys, and how to move the window: the top-left Move overlay button is one click to pick the panel up and one click to put it down, not click, hold and drag.
 
+Set your game to borderless or windowed fullscreen in its display settings. In true exclusive fullscreen the overlay cannot show on top.
+
 # Video Player Overlay
 
 An always-on-top video overlay for Windows. It plays YouTube videos, videos on web pages and video files in a small window on top of your game.
