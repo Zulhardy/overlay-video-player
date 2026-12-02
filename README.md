@@ -32,7 +32,7 @@ The first start may take longer while Electron is downloaded. For games, use bor
 npm run package
 ```
 
-This writes an unsigned Windows copy to `dist\Overlay Video Player-win32-x64\` (ignored by Git). Run `vpo.exe` from there. Settings and logs are written next to the program, or to `%APPDATA%\Video Player Overlay` if that folder cannot be written to. Because the copy is not signed, antivirus software or Windows SmartScreen may warn about it.
+This writes an unsigned Windows copy to `dist\Overlay Video Player-win32-x64\` (ignored by Git). Run `ovp.exe` from there. Settings and logs are written next to the program, or to `%APPDATA%\Video Player Overlay` if that folder cannot be written to. Because the copy is not signed, antivirus software or Windows SmartScreen may warn about it.
 
 The copy is a plain folder, so you can make an installer from it with any installer tool you like.
 

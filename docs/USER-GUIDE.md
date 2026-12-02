@@ -10,7 +10,8 @@ Overlay Video Player plays video in a small window that stays on top of your gam
 
 ## Install and start
 
-- **A build folder:** run `vpo.exe` (the README shows how to build one). Settings and logs are kept next to the program, or in `%APPDATA%\Video Player Overlay` if that folder cannot be written to.
+- **Installer:** run `ovp-setup-<version>.exe`, accept the administrator prompt and follow the steps. It installs for all users, adds a Start menu entry (and an optional desktop shortcut) and can start the app when it finishes. Settings, favourites and logs are kept in `%APPDATA%\Video Player Overlay`. A plain-text copy of this guide, `README.txt`, is installed with the app.
+- **A build folder:** run `ovp.exe` (the README shows how to build one). Settings and logs are kept next to the program, or in `%APPDATA%\Video Player Overlay` if that folder cannot be written to.
 - The program is not signed, so Windows SmartScreen or antivirus software may warn before it runs.
 
 The program keeps running in the system tray (near the clock). Right-click its icon for the menu. To quit, press **Ctrl+Alt+Q**, use the tray menu, or click the **✕** at the panel's top-right corner twice.
