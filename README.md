@@ -10,11 +10,7 @@ An always-on-top video overlay for Windows. It plays YouTube videos, videos on w
 
 ## What it does not do
 
-The overlay plays video exactly as the website serves it. It does not block, mute or skip advertisements, does not change a website's data or sign-in, and does not hide what it is from websites. YouTube ads play as normal. It does not sign in to YouTube, so watch progress is not synced to an account; the **Send to Overlay** browser button carries a video and its current time over from your normal browser.
-
-## Code signing policy
-
-Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org). See the [code signing policy](docs/CODE_SIGNING_POLICY.md) for who approves releases and what the app does with your data.
+The overlay plays video exactly as the website serves it. It does not block, mute or skip advertisements, does not change a website's data or sign-in, and does not hide what it is from websites. Ads play as normal. **Send to Overlay** browser button carries a video and its current time over from your normal browser.
 
 ## FOR DEVELOPERS
 ## Run from source
