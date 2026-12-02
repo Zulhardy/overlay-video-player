@@ -6,7 +6,7 @@ Set your game to borderless or windowed fullscreen in its display settings. In t
 
 # Overlay Video Player
 
-An always-on-top video overlay for Windows. It plays YouTube videos, videos on web pages and video files in a small window on top of your game.
+An always-on-top video overlay for Windows. It plays videos on web pages and video files in a small window on top of your game.
 
 ## What it does not do
 
