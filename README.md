@@ -1,13 +1,16 @@
+# IMPORTANT!
+
+**New here? Read the [User guide](docs/USER-GUIDE.md).** It covers playing a video, the panel's buttons, the hotkeys, and how to move the window: the top-left Move overlay button is one click to pick the panel up and one click to put it down, not click, hold and drag.
+
 # Video Player Overlay
 
 An always-on-top video overlay for Windows. It plays YouTube videos, videos on web pages and video files in a small window on top of your game.
-
-**New here? Read the [User guide](docs/USER-GUIDE.md).** It covers playing a video, the panel's buttons, the hotkeys, and how to move the window: the top-left Move overlay button is one click to pick the panel up and one click to put it down, not click, hold and drag.
 
 ## What it does not do
 
 The overlay plays video exactly as the website serves it. It does not block, mute or skip advertisements, does not change a website's data or sign-in, and does not hide what it is from websites. YouTube ads play as normal. It does not sign in to YouTube, so watch progress is not synced to an account; the **Send to Overlay** browser button carries a video and its current time over from your normal browser.
 
+## FOR DEVELOPERS
 ## Run from source
 
 Requires Windows and Node.js 22.12 or newer. Quit any other running copy of the overlay first (`Ctrl+Alt+Q`).
