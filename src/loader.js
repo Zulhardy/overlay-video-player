@@ -106,8 +106,8 @@ function renderFav(st) {
     const d = document.createElement('div'); d.className = 'fav';
     const k = document.createElement('span'); k.className = 'k'; k.textContent = f.kind === 'playlist' ? 'PLAYLIST' : 'VIDEO';
     const t = document.createElement('span'); t.className = 't'; t.textContent = f.title; t.title = f.url;
-    const play = document.createElement('button'); play.textContent = '▶ Play'; play.onclick = async () => { renderFav(await window.ovl.loader.fav('play', f.id)); window.ovl.loader.close(); };
-    const rm = document.createElement('button'); rm.textContent = '✕'; rm.title = 'Remove'; rm.onclick = async () => renderFav(await window.ovl.loader.fav('remove', f.id));
+    const play = document.createElement('button'); play.className = 'btn small'; play.textContent = '▶ Play'; play.onclick = async () => { renderFav(await window.ovl.loader.fav('play', f.id)); window.ovl.loader.close(); };
+    const rm = document.createElement('button'); rm.className = 'btn small'; rm.textContent = '✕'; rm.title = 'Remove'; rm.setAttribute('aria-label', 'Remove from favourites'); rm.onclick = async () => renderFav(await window.ovl.loader.fav('remove', f.id));
     d.append(k, t, play, rm); box.appendChild(d);
   }
 }
