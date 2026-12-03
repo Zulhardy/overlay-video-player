@@ -2,13 +2,15 @@
 // Shows ONE always-on-top, draggable video panel over a game (borderless/windowed-fullscreen mode).
 // It is a separate, normal desktop program: it does NOT inject into, hook, read or modify the game or its files.
 
-const { app, BrowserWindow, screen, globalShortcut, ipcMain, dialog, session, Tray, Menu, nativeImage, nativeTheme, shell, clipboard, desktopCapturer } = require('electron');
+const { app, BrowserWindow, screen, globalShortcut, ipcMain, dialog, session, Tray, Menu, nativeImage, nativeTheme, shell, clipboard, desktopCapturer, Notification } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const http = require('http');
 const crypto = require('crypto');
+const { spawn } = require('child_process');
 const { pathToFileURL } = require('url');
 const inject = require('./inject');
+const updaterLib = require('./updater');
 
 // ---------- paths, logging ----------
 const ROOT = app.isPackaged ? path.dirname(process.execPath) : path.join(__dirname, '..');
@@ -19,6 +21,10 @@ let DATA = ROOT; // config + logs live next to the program (portable). Falls bac
 // Keep the settings folder name from before the product was renamed, so existing installs still find their settings, favourites and cookies.
 try { app.setPath('userData', path.join(app.getPath('appData'), 'Video Player Overlay')); } catch {}
 try { const probe = path.join(ROOT, '.write-test'); fs.writeFileSync(probe, ''); fs.unlinkSync(probe); } catch { DATA = app.getPath('userData'); }
+// An installed copy (the installer puts an uninstaller, unins000.exe, next to the program) keeps its settings in AppData, however the user
+// chose to install it: a per-user install or a folder such as D:\Apps is writable, but the uninstaller and the guide expect them in AppData.
+// A copy that already has a config.json next to it (installed into a writable folder by an earlier version) keeps using it.
+if (app.isPackaged && fs.existsSync(path.join(ROOT, 'unins000.exe')) && !fs.existsSync(path.join(ROOT, 'config.json'))) DATA = app.getPath('userData');
 const LOG_DIR = path.join(DATA, 'logs');
 fs.mkdirSync(LOG_DIR, { recursive: true });
 const LOG_FILE = path.join(LOG_DIR, 'overlay.log');
@@ -76,6 +82,7 @@ const DEFAULT_CONFIG = {
   position: null,                // { x, y, w, h } as fractions of the screen; set by dragging (Edit layout). null = default (top-left)
   resume: null,                  // { url, t } — where playback was when the overlay closed
   recent: [],
+  updates: { checkOnStartup: true, autoInstall: false }, // Updates page: tell me about new versions / install them without asking
   favorites: [],                 // pinned videos / playlists: { id, kind: 'video'|'playlist', title, url, added }
   hotkeys: {
     toggleVisible: 'Control+Alt+O',
@@ -835,6 +842,7 @@ function updateTray() {
   tray.setContextMenu(Menu.buildFromTemplate([
     { label: 'Load video…  (Ctrl+Alt+L)', click: openLoader },
     { label: 'Play link from clipboard  (Ctrl+Alt+V)', click: pasteUrl },
+    ...(updater.state.status === 'available' || updater.state.status === 'ready' ? [{ label: `Update available: v${updater.state.release.version}…`, click: () => openLoader('updates') }] : []),
     { label: 'Set up "Send to Overlay" browser button…', click: openBrowserSetup },
     { label: 'New key for the browser button…', click: resetBrowserButtonKey },
     { label: 'Customize hotkeys…', click: () => openLoader('hotkeys') },
@@ -1179,6 +1187,69 @@ function startApi() {
 }
 
 
+// ---------- updates ----------
+// Checks GitHub Releases for a newer version. Only an installed copy (it has an uninstaller next to it) can update itself;
+// a copy run from a build folder is only told that a new version exists.
+const installedCopy = () => app.isPackaged && fs.existsSync(path.join(ROOT, 'unins000.exe'));
+let installOnQuit = false;
+const updater = updaterLib.createUpdater({
+  currentVersion: app.getVersion(), log,
+  onState: (st) => { if (loaderWin && !loaderWin.isDestroyed()) loaderWin.webContents.send('updates', updatesView(st)); updateTray(); }
+});
+function updatesView(st = updater.state) {
+  return { status: st.status, current: st.current, progress: st.progress, error: st.error, lastChecked: st.lastChecked, canInstall: installedCopy(),
+    prefs: { checkOnStartup: config.updates.checkOnStartup, autoInstall: config.updates.autoInstall },
+    release: st.release && { version: st.release.version, date: st.release.date, notes: updaterLib.notesToText(st.release.notes), pageUrl: st.release.pageUrl, hasInstaller: !!(st.release.asset && st.release.asset.sha256) } };
+}
+function runInstaller(relaunch) {
+  const file = updater.state.downloaded;
+  if (!file || !fs.existsSync(file)) return false;
+  const cmd = updaterLib.buildInstallCommand(file, process.execPath, relaunch);
+  try { spawn(cmd.file, cmd.args, { detached: true, stdio: 'ignore', windowsHide: true, windowsVerbatimArguments: true }).unref(); } catch (e) { log('could not start the installer', String(e)); return false; }
+  installOnQuit = false; log('update: installer started for v' + updater.state.release.version);
+  return true;
+}
+async function restartToUpdate() {
+  if (updater.state.status !== 'ready') return false;
+  if (!runInstaller(true)) return false;
+  app.quit();
+  return true;
+}
+async function askRestart(version) {
+  const r = await dialog.showMessageBox({ type: 'info', title: 'Overlay Video Player', buttons: ['Restart now', 'Later'], defaultId: 0, cancelId: 1, noLink: true,
+    message: `Version ${version} is ready to install`, detail: 'The overlay will close, update and start again. Windows may ask for permission. Choose Later to install it the next time you quit.' });
+  if (r.response === 0) restartToUpdate();
+}
+function notifyUpdate(version) {
+  try { if (Notification && Notification.isSupported()) { const n = new Notification({ title: 'Overlay Video Player', body: `Version ${version} is available. Open Settings > Updates to get it.` }); n.on('click', () => openLoader('updates')); n.show(); } } catch (e) { log('notification failed', String(e)); }
+}
+async function checkForUpdates({ startup = false } = {}) {
+  await updater.check();
+  if (updater.state.status !== 'available') return;
+  const v = updater.state.release.version;
+  if (startup && config.updates.autoInstall && installedCopy() && updater.state.release.asset) {
+    await updater.download();
+    if (updater.state.status === 'ready') { installOnQuit = true; askRestart(v); }
+  } else if (startup) notifyUpdate(v);
+}
+function startupUpdateCheck() {
+  if (!config.updates.checkOnStartup) return;
+  setTimeout(() => { checkForUpdates({ startup: true }).catch(e => logErr('update check', e)); }, 10000);
+}
+ipcMain.handle('updates:get', () => updatesView());
+ipcMain.handle('updates:check', async () => { await checkForUpdates(); return updatesView(); });
+ipcMain.handle('updates:install', async () => {
+  if (updater.state.status === 'available' && installedCopy()) { await updater.download(); if (updater.state.status === 'ready') installOnQuit = true; }
+  return updatesView();
+});
+ipcMain.handle('updates:restart', () => restartToUpdate());
+ipcMain.handle('updates:setPref', (e, { key, value }) => {
+  if (!['checkOnStartup', 'autoInstall'].includes(key) || typeof value !== 'boolean') return updatesView();
+  config.updates[key] = value; saveConfig();
+  return updatesView();
+});
+ipcMain.handle('updates:openRelease', () => { const u = updater.state.release && updater.state.release.pageUrl; return u ? shell.openExternal(u) : false; });
+
 // ---------- startup ----------
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) { app.quit(); }
@@ -1202,7 +1273,8 @@ else {
     pruneScreens();
     createTray();
     if (!config.url) openLoader();
+    startupUpdateCheck();
   });
-  app.on('will-quit', () => { globalShortcut.unregisterAll(); if (!quitWithoutSaving) { saveCurrentUrl(); writeResume(false); saveConfig(); } });
+  app.on('will-quit', () => { globalShortcut.unregisterAll(); if (installOnQuit) runInstaller(false); if (!quitWithoutSaving) { saveCurrentUrl(); writeResume(false); saveConfig(); } });
   app.on('window-all-closed', () => { /* keep running in tray */ });
 }

@@ -1,6 +1,6 @@
 {
   "name": "game-video-overlay",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "description": "Always-on-top video player overlay for games",
   "main": "src/main.js",
   "scripts": {

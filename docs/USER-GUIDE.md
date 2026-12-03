@@ -10,7 +10,7 @@ Overlay Video Player plays video in a small window that stays on top of your gam
 
 ## Install and start
 
-- **Installer:** run `ovp-setup-<version>.exe`, accept the administrator prompt and follow the steps. It installs for all users, adds a Start menu entry (and an optional desktop shortcut) and can start the app when it finishes. Settings, favourites and logs are kept in `%APPDATA%\Video Player Overlay`. A plain-text copy of this guide, `README.txt`, is installed with the app.
+- **Installer:** run `ovp-setup-<version>.exe` and follow the steps. The first page asks whether to install **for all users** (Windows asks for administrator permission) or **only for you** (no permission needed), and you can choose the folder. It adds a Start menu entry (and an optional desktop shortcut) and can start the app when it finishes. Settings, favourites and logs are kept in `%APPDATA%\Video Player Overlay` whichever you choose. A plain-text copy of this guide, `README.txt`, is installed with the app.
 - **A build folder:** run `ovp.exe` (the README shows how to build one). Settings and logs are kept next to the program, or in `%APPDATA%\Video Player Overlay` if that folder cannot be written to.
 - The program is not signed, so Windows SmartScreen or antivirus software may warn before it runs.
 
@@ -106,7 +106,17 @@ Open it with **Ctrl+Alt+L**. It is one fixed-size window with these pages:
 - **Appearance:** Dark or Light theme, opacity, Video fills panel, click-through, Edit layout, Reset position.
 - **Hotkeys:** click **Change** next to an action, then press the new combination. Esc cancels. Use Ctrl, Alt, Shift or Win with a key; F1 to F12 can also be used alone. **Reset all to defaults** restores the list.
 - **Send to Overlay:** the browser button and its key.
+- **Updates:** your version, whether a newer one is out, and the release notes from GitHub. See "Updates" below.
 - **About:** the version, the licence and the log folder.
+
+## Updates
+
+Open **Settings window → Updates**. It shows the version you have, whether a newer one is out, and the release notes from GitHub Releases. **Check for updates** looks right now.
+
+- **Check for updates on startup** (on by default): shortly after the overlay starts it checks GitHub. If a new version is out you get a notification and a dot on **Updates**. Nothing is downloaded until you press **Download and install**.
+- **Automatically install updates** (off by default): the overlay downloads the new installer in the background, checks it against the checksum GitHub publishes, and asks **Restart now** or **Later**. Later installs it the next time you quit. The installer runs without windows and installs the same way as before: Windows asks for administrator permission only if the overlay was installed for all users.
+
+Only a copy installed with `ovp-setup-<version>.exe` can update itself. A copy run from a build folder is told about new versions and gets a button to the release page. A download that does not match its checksum is deleted and never run.
 
 ## Hotkeys (defaults)
 
