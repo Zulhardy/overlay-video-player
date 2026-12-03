@@ -6,7 +6,7 @@ Overlay Video Player plays video in a small window that stays on top of your gam
 
 - **Windows 10 or 11.**
 - **Set your game to borderless or windowed fullscreen** in its display settings. In true exclusive fullscreen the overlay cannot show on top.
-- The overlay is a normal program. It does not hook into, read or change your game.
+- The overlay is a normal program. It does not hook into, read or change your application files.
 
 ## Install and start
 
@@ -14,26 +14,26 @@ Overlay Video Player plays video in a small window that stays on top of your gam
 - **A build folder:** run `ovp.exe` (the README shows how to build one). Settings and logs are kept next to the program, or in `%APPDATA%\Video Player Overlay` if that folder cannot be written to.
 - The program is not signed, so Windows SmartScreen or antivirus software may warn before it runs.
 
-The program keeps running in the system tray (near the clock). Right-click its icon for the menu. To quit, press **Ctrl+Alt+Q**, use the tray menu, or click the **✕** on the panel's title bar twice.
+The program keeps running in the system tray (near the clock). Right-click its icon for the menu. To quit, press **Ctrl+Alt+Q**, use the tray menu, or click the **✕** on the overlay's title bar twice.
 
 ## Play something
 
 You can start a video in three ways:
 
 1. **Load window:** press **Ctrl+Alt+L** (or tray menu → Load video…), paste a link or choose a file, then press **Play Video**. Links can be web pages with a video, playlists and live streams, or a video file on your PC.
-2. **Clipboard:** copy a link, then press **Ctrl+Alt+V** in your game. The overlay plays it.
+2. **Clipboard:** copy a link, then press **Ctrl+Alt+V** anywhere. The overlay plays it.
 3. **Browser button:** see "Send to Overlay" below. One click in your browser moves the video you are watching, at the same moment, into the overlay.
 
-## The panel
+## The overlay
 
-Move the mouse over the panel and its controls appear, including the title bar along the top.
+Move the mouse over the overlay and its controls appear, including the title bar along the top.
 
 | Where | Control | What it does |
 |---|---|---|
 | Title bar, left | **Back** (arrow) | Goes to the previous page, like a browser's Back. Greyed out when there is nowhere to go back to. |
-| Title bar, right | **Browser view** | Fills the panel with the whole page so you can browse or search. Press again to go back to video only. |
+| Title bar, right | **Browser view** | Fills the overlay with the whole page so you can browse or search. Press again to go back to video only. |
 | Title bar, right | **✕** | Quits the program. Click twice. |
-| Bottom bar, top row | Opacity slider | Makes the panel see-through so you can watch your game through it. |
+| Bottom bar, top row | Opacity slider | Makes the overlay see-through so you can watch your game through it. |
 | Bottom bar, top row | **★** Favourites | Pin this video or playlist, or play a pinned one. |
 | Bottom bar, top row | **⟳**, **folder**, **eye** | Reload the page, load another video, hide the overlay. |
 | Bottom bar | **⏮ ⏪ ▶ ⏩ ⏭** | Previous video in a playlist, back 10 s, play or pause, forward 10 s, next video in a playlist. |
@@ -42,41 +42,40 @@ Move the mouse over the panel and its controls appear, including the title bar a
 | Bottom bar | **CC** and **⚙** | Subtitles on or off, and choose a language or automatic translation. |
 | Bottom bar | Wrench icon | Opens the settings window. |
 
-## Special note: moving the window
 
-**Drag the title bar.** The title bar runs along the top of the panel and shows the video title. Press and hold the left mouse button on it, drag the panel where you want it, and release to let go.
+**Moving the overlay.** The title bar runs along the top of the overlay and shows the video title. Press and hold the left mouse button on it, drag the overlay where you want it, and release to let go.
 
 Good to know:
 
 - Drag the title text or the empty part of the bar. The Back, Browser view and ✕ buttons on the bar click normally.
-- The panel stays inside the screen. If you push the mouse past the edge of the screen, the panel stops at the edge and the move ends by itself, even if you are still holding the button.
-- If the panel loses focus while you are moving it (for example you switch to another window), the move is cancelled. The panel then stays where it was last.
-- The title bar is for quick repositioning. To set the panel's position **and size** and have them saved, use **Edit layout** (below).
+- The overlay stays inside the screen. If you push the mouse past the edge of the screen, the overlay stops at the edge and the move ends by itself, even if you are still holding the button.
+- If the overlay loses focus while you are moving it (for example you switch to another window), the move is cancelled. The overlay then stays where it was last.
+- The title bar is for quick repositioning. To set the overlay's position **and size** and have them saved, use **Edit layout** (below).
 
 Two other things move differently from the title bar:
 
-- **Edit layout** (Ctrl+Alt+E) is an ordinary drag: press, hold and drag the panel, or drag an edge to resize it.
+- **Edit layout** (Ctrl+Alt+E) is an ordinary drag: press, hold and drag the overlay, or drag an edge to resize it.
 - The small **hidden pill** (when the overlay is hidden) moves with press, hold and drag. A plain click on it shows the overlay or plays and pauses.
 
 ## Hide and show
 
-Press **Ctrl+Alt+O** to hide the overlay. It shrinks to a small pill with two buttons: an eye to show the overlay again, and play or pause, so you can keep the sound going. Press **Ctrl+Alt+O** again, or click the eye, to bring the panel back. The program keeps running while hidden.
+Press **Ctrl+Alt+O** to hide the overlay. It shrinks to a small pill with two buttons: an eye to show the overlay again, and play or pause, so you can keep the sound going. Press **Ctrl+Alt+O** again, or click the eye, to bring the overlay back. The program keeps running while hidden.
 
 ## Edit layout (move, resize and save)
 
-1. Press **Ctrl+Alt+E**. The panel gets a dashed gold outline.
-2. Drag the panel to move it, or drag its edges to resize it.
-3. Press **Ctrl+Alt+E** again to save. If you drop the panel near a corner of the screen, it snaps into that corner.
+1. Press **Ctrl+Alt+E**. The overlay gets a dashed gold outline.
+2. Drag the overlay to move it, or drag its edges to resize it.
+3. Press **Ctrl+Alt+E** again to save. If you drop the overlay near a corner of the screen, it snaps into that corner.
 
-The panel can never be dragged off the screen. **Reset to top-left** (Appearance page or the tray menu) puts it back in the top-left corner.
+The overlay can never be dragged off the screen. **Reset to top-left** (Appearance page or the tray menu) puts it back in the top-left corner.
 
 ## Click-through
 
-Press **Ctrl+Alt+T** and your mouse clicks go through the panel to the game underneath, so the video is just a picture on top. Press **Ctrl+Alt+T** again, or use the tray menu, to turn it off. You cannot click the panel's own buttons while click-through is on, so use the hotkeys or the tray menu.
+Press **Ctrl+Alt+T** and your mouse clicks go through the overlay to the game underneath, so the video is just a picture on top. Press **Ctrl+Alt+T** again, or use the tray menu, to turn it off. You cannot click the overlay's own buttons while click-through is on, so use the hotkeys or the tray menu.
 
-## Video fills panel
+## Video fills overlay
 
-By default the panel shows only the video and hides the rest of the web page around it. **Ctrl+Alt+F** (or the Browser view button) switches to the whole page so you can search, then back again. This only changes how the page is shown on your screen. It does not change the website.
+By default the overlay shows only the video and hides the rest of the web page around it. **Ctrl+Alt+F** (or the Browser view button) switches to the whole page so you can search, then back again. This only changes how the page is shown on your screen. It does not change the website.
 
 ## Send to Overlay (browser button)
 
@@ -92,7 +91,7 @@ The button carries a private key that lets it talk to the overlay on your PC. If
 
 ## Favourites
 
-Press **★** on the panel, or use the Favourites box on the Play page, to pin the current video or playlist. Pinned items play again with one click.
+Press **★** on the overlay, or use the Favourites box on the Play page, to pin the current video or playlist. Pinned items play again with one click.
 
 ## Subtitles
 
@@ -103,7 +102,7 @@ Press **★** on the panel, or use the Favourites box on the Play page, to pin t
 Open it with **Ctrl+Alt+L**. It is one fixed-size window with these pages:
 
 - **Play:** load a video or file, favourites.
-- **Appearance:** Dark or Light theme, opacity, Video fills panel, click-through, Edit layout, Reset position.
+- **Appearance:** Dark or Light theme, opacity, Video fills overlay, click-through, Edit layout, Reset position.
 - **Hotkeys:** click **Change** next to an action, then press the new combination. Esc cancels. Use Ctrl, Alt, Shift or Win with a key; F1 to F12 can also be used alone. **Reset all to defaults** restores the list.
 - **Send to Overlay:** the browser button and its key.
 - **Updates:** your version, whether a newer one is out, and the release notes from GitHub. See "Updates" below.
@@ -120,7 +119,7 @@ Only a copy installed with `ovp-setup-<version>.exe` can update itself. A copy r
 
 ## Hotkeys (defaults)
 
-All hotkeys work while you are in your game.
+All hotkeys work while you are in your application.
 
 | Hotkey | Action |
 |---|---|
@@ -135,20 +134,20 @@ All hotkeys work while you are in your game.
 | Ctrl+Alt+PgDn / PgUp | Next or previous video in a playlist |
 | Ctrl+Alt+E | Edit layout (press again to save) |
 | Ctrl+Alt+T | Click-through on or off |
-| Ctrl+Alt+F | Video fills panel on or off |
+| Ctrl+Alt+F | Video fills overlay on or off |
 | Ctrl+Alt+- / = | Opacity down or up |
 | Ctrl+Alt+S | Save a debug screenshot to the log folder |
 | Ctrl+Alt+Q | Quit |
 
-If another program already uses a combination, the Hotkeys page tells you and you can pick a different one.
+If another application already uses a combination, the Hotkeys page tells you and you can pick a different one.
 
 ## If something is wrong
 
-- **The overlay does not show over the game:** use borderless or windowed fullscreen, not exclusive fullscreen.
+- **The overlay does not show over the application:** use borderless or windowed fullscreen, not exclusive fullscreen.
 - **Sound but a black picture:** the overlay checks for this and switches to a safer graphics mode by itself, then restarts. Give it about half a minute.
 - **A hotkey does nothing:** another program may be using it. Change it on the Hotkeys page.
-- **You cannot click the panel:** click-through may be on. Press **Ctrl+Alt+T**.
-- **The panel is gone:** it may be hidden. Press **Ctrl+Alt+O**.
+- **You cannot click the overlay:** click-through may be on. Press **Ctrl+Alt+T**.
+- **The overlay is gone:** it may be hidden. Press **Ctrl+Alt+O**.
 - **Logs:** Settings window → About → Open log folder. The file `overlay.log` helps when reporting a problem.
 
 ## Remove it
