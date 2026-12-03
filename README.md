@@ -44,7 +44,7 @@ Fork the repository, change what you like, and run it with `npm start`.
 | Path | What it is |
 |---|---|
 | `src/main.js` | The main program: windows, hotkeys, tray, settings, the local control server |
-| `src/overlay.html`, `src/overlay.js` | The overlay overlay and its buttons |
+| `src/panel.html`, `src/panel.js` | The overlay and its buttons |
 | `src/loader.html`, `src/loader.js` | The settings window |
 | `src/preload.js` | The bridge between the windows and the main program |
 | `src/inject.js` | Small scripts the overlay runs inside the video page to control playback |
