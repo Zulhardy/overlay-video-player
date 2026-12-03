@@ -80,7 +80,7 @@ document.addEventListener('keydown', async (e) => {
 $('hkReset').onclick = async () => show(await window.ovl.hotkeys.reset(), 'All hotkeys back to defaults');
 window.ovl.hotkeys.get().then(renderKeys);
 window.addEventListener('blur', () => { if (recording) stopRecord().then(() => window.ovl.hotkeys.get().then(renderKeys)); });
-const PAGES = ['play', 'appearance', 'hotkeys', 'send', 'about'];
+const PAGES = ['play', 'appearance', 'hotkeys', 'send', 'updates', 'about'];
 let current = 'play';
 function showPage(name) {
   if (!PAGES.includes(name)) name = 'play';
@@ -92,7 +92,7 @@ function showPage(name) {
 }
 for (const n of document.querySelectorAll('nav .nav')) n.onclick = () => showPage(n.dataset.page);
 // opened with a section: from the tray ("Customize hotkeys…"), the panel's gear, or older links
-const sectionPage = (s) => ({ hotkeys: 'hotkeys', settings: 'appearance', send: 'send', appearance: 'appearance', about: 'about' })[s] || 'play';
+const sectionPage = (s) => ({ hotkeys: 'hotkeys', settings: 'appearance', send: 'send', updates: 'updates', appearance: 'appearance', about: 'about' })[s] || 'play';
 showPage(sectionPage(location.hash.slice(1)));
 window.ovl.on('section', s => showPage(sectionPage(s)));
 
@@ -155,3 +155,37 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.id === 'url') go();
   if (e.key === 'Escape') { if ($('nkConfirm').classList.contains('on')) $('nkNo').click(); else window.ovl.loader.close(); }
 });
+
+// ---------- updates ----------
+function fmtDate(iso) { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }); }
+function fmtWhen(t) { if (!t) return 'Not checked yet'; const d = new Date(t), today = new Date().toDateString() === d.toDateString(); return 'Last checked ' + (today ? 'today' : fmtDate(d)) + ', ' + d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }); }
+function renderUpdates(u) {
+  $('updCur').textContent = u.current;
+  const st = $('updStatus'), r = u.release, newer = u.status === 'available' || u.status === 'downloading' || u.status === 'ready';
+  st.className = 'st' + (newer ? ' ok' : u.status === 'error' ? ' err' : '');
+  st.textContent = ({ idle: 'Not checked yet', checking: 'Checking…', uptodate: "You're up to date", error: u.error,
+    available: r ? 'Update available: ' + r.version : '', downloading: 'Downloading ' + (r ? r.version : '') + '… ' + Math.round(u.progress * 100) + '%',
+    ready: 'Version ' + (r ? r.version : '') + ' is ready to install' })[u.status] || '';
+  $('updWhen').textContent = fmtWhen(u.lastChecked);
+  $('updCheck').disabled = u.status === 'checking' || u.status === 'downloading';
+  $('swUpdStart').setAttribute('aria-checked', String(u.prefs.checkOnStartup));
+  $('swUpdAuto').setAttribute('aria-checked', String(u.prefs.autoInstall));
+  $('updDot').hidden = !(u.status === 'available' || u.status === 'ready');
+  $('updRel').style.display = r ? '' : 'none';
+  if (r) {
+    $('updRelVer').textContent = 'v' + r.version; $('updRelDate').textContent = fmtDate(r.date);
+    $('updNewBadge').hidden = !newer; $('updNotes').textContent = r.notes || 'No release notes were published for this version.';
+    $('updTrack').classList.toggle('on', u.status === 'downloading'); $('updBar').style.width = Math.round(u.progress * 100) + '%';
+    $('updInstall').style.display = u.status === 'available' && u.canInstall && r.hasInstaller ? '' : 'none';
+    $('updRestart').style.display = u.status === 'ready' ? '' : 'none';
+    $('updGithub').textContent = newer && !(u.canInstall && r.hasInstaller) ? 'Get it from GitHub' : 'View on GitHub';
+  }
+}
+$('updCheck').onclick = async () => renderUpdates(await window.ovl.updates.check());
+$('updInstall').onclick = async () => { $('updInstall').disabled = true; renderUpdates(await window.ovl.updates.install()); $('updInstall').disabled = false; };
+$('updRestart').onclick = () => window.ovl.updates.restart();
+$('updGithub').onclick = () => window.ovl.updates.openRelease();
+$('swUpdStart').onclick = async () => renderUpdates(await window.ovl.updates.setPref('checkOnStartup', $('swUpdStart').getAttribute('aria-checked') !== 'true'));
+$('swUpdAuto').onclick = async () => renderUpdates(await window.ovl.updates.setPref('autoInstall', $('swUpdAuto').getAttribute('aria-checked') !== 'true'));
+window.ovl.on('updates', renderUpdates);
+window.ovl.updates.get().then(renderUpdates);

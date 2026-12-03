@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented in this file.
 
+## [2.2.0] - 2026-12-03
+
+### Added
+
+- A new **Updates** page in the settings window, between Send to Overlay and About. It shows your version, the update status, a **Check for updates** button, and the release notes from GitHub Releases (version, date and changes).
+- **Check for updates on startup** (on by default) tells you when a new version is out and downloads nothing.
+- **Automatically install updates** (off by default) downloads the installer, checks its SHA-256 checksum, and asks you to restart. Windows asks for administrator permission only if the overlay was installed for all users.
+- Both settings are kept between restarts.
+
+### Changed
+
+- The installer now asks whether to install for all users or only for you, and lets you choose the folder. Updates keep the choice you made.
+
 ## [2.1.1] - 2026-12-02
 
 ### Fixed

@@ -10,7 +10,15 @@ contextBridge.exposeInMainWorld('ovl', {
     pause: () => ipcRenderer.invoke('hotkeys:pause'),
     resume: () => ipcRenderer.invoke('hotkeys:resume')
   },
-  on: (ch, fn) => { if (['ui', 'state', 'hover', 'status', 'refresh', 'captions', 'section', 'pillDragEnded'].includes(ch)) ipcRenderer.on(ch, (_e, d) => fn(d)); },
+  on: (ch, fn) => { if (['ui', 'state', 'hover', 'status', 'refresh', 'captions', 'section', 'pillDragEnded', 'updates'].includes(ch)) ipcRenderer.on(ch, (_e, d) => fn(d)); },
+  updates: {
+    get: () => ipcRenderer.invoke('updates:get'),
+    check: () => ipcRenderer.invoke('updates:check'),
+    install: () => ipcRenderer.invoke('updates:install'),
+    restart: () => ipcRenderer.invoke('updates:restart'),
+    setPref: (key, value) => ipcRenderer.invoke('updates:setPref', { key, value }),
+    openRelease: () => ipcRenderer.invoke('updates:openRelease')
+  },
   loader: {
     get: () => ipcRenderer.invoke('loader:get'),
     load: (o) => ipcRenderer.invoke('loader:load', o),
