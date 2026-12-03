@@ -1,12 +1,12 @@
 # IMPORTANT!
 
-**New here? Read the [User guide](docs/USER-GUIDE.md).** It covers playing a video, the panel's buttons, the hotkeys, and how to move the window: drag the title bar along the top of the panel to move it (press, hold, drag, release).
+**New here? Read the [User guide](docs/USER-GUIDE.md).** It covers playing a video, the overlay's buttons, the hotkeys, and how to move the window: drag the title bar along the top of the overlay to move it (press, hold, drag, release).
 
-Set your game to borderless or windowed fullscreen in its display settings. In true exclusive fullscreen the overlay cannot show on top.
+Set your application to borderless or windowed fullscreen in its display settings. In true exclusive fullscreen the overlay cannot show on top.
 
 # Overlay Video Player
 
-An always-on-top video overlay for Windows. It plays videos on web pages and video files in a small window on top of your game.
+An always-on-top video overlay for Windows. It plays videos on web pages and video files in a small window on top of your application.
 
 ## What it does not do
 
@@ -25,7 +25,7 @@ npm ci
 npm start
 ```
 
-The first start may take longer while Electron is downloaded. For games, use borderless or windowed fullscreen. Press `Ctrl+Alt+L` to load a video.
+The first start may take longer while Electron is downloaded. For applications, use borderless or windowed fullscreen. Press `Ctrl+Alt+L` to load a video.
 
 ## Build a copy
 
@@ -44,11 +44,11 @@ Fork the repository, change what you like, and run it with `npm start`.
 | Path | What it is |
 |---|---|
 | `src/main.js` | The main program: windows, hotkeys, tray, settings, the local control server |
-| `src/panel.html`, `src/panel.js` | The overlay panel and its buttons |
+| `src/overlay.html`, `src/overlay.js` | The overlay overlay and its buttons |
 | `src/loader.html`, `src/loader.js` | The settings window |
 | `src/preload.js` | The bridge between the windows and the main program |
-| `src/inject.js` | Small scripts the panel runs inside the video page to control playback |
-| `profiles/default.json` | Where the panel starts on screen |
+| `src/inject.js` | Small scripts the overlay runs inside the video page to control playback |
+| `profiles/default.json` | Where the overlay starts on screen |
 | `assets/` | The app icon |
 | `scripts/package.js` | The build script behind `npm run package` |
 
